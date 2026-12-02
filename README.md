@@ -45,7 +45,7 @@ Otherwise it returns the first safe candidate: `approved`, box ID and AprilTag I
 - No robot or camera yet.
 
 ## AI assistance
-The code was written with an AI assistant (Claude). I ran, tested and debugged it on my own machine.
+Used AI for code 
 
 ## Run it
 Tested on WSL2 Ubuntu 22.04 with ROS 2 Humble and Docker.
