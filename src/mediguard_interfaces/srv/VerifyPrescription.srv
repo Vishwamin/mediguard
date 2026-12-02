@@ -1,0 +1,9 @@
+string symptom
+string[] active_medications
+string[] allergies
+bool history_confirmed   # false means medication/allergy history is unknown
+---
+bool approved
+string target_box_id     # empty unless approved
+int32 tag_id             # -1 unless approved
+string reason

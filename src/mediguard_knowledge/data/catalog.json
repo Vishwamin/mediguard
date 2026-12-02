@@ -1,0 +1,286 @@
+{
+ "drugs": [
+  {
+   "name": "paracetamol",
+   "classes": [],
+   "treats": [
+    "fever",
+    "headache"
+   ],
+   "box_id": "BOX_01",
+   "tag_id": 0,
+   "slot": "tier1_pos1"
+  },
+  {
+   "name": "ibuprofen",
+   "classes": [
+    "nsaid"
+   ],
+   "treats": [
+    "fever",
+    "headache",
+    "joint_pain"
+   ],
+   "box_id": "BOX_02",
+   "tag_id": 1,
+   "slot": "tier1_pos2"
+  },
+  {
+   "name": "aspirin",
+   "classes": [
+    "nsaid"
+   ],
+   "treats": [
+    "headache"
+   ],
+   "box_id": "BOX_03",
+   "tag_id": 2,
+   "slot": "tier1_pos3"
+  },
+  {
+   "name": "naproxen",
+   "classes": [
+    "nsaid"
+   ],
+   "treats": [
+    "joint_pain"
+   ],
+   "box_id": "BOX_04",
+   "tag_id": 3,
+   "slot": "tier1_pos4"
+  },
+  {
+   "name": "loratadine",
+   "classes": [
+    "antihistamine"
+   ],
+   "treats": [
+    "allergic_rhinitis"
+   ],
+   "box_id": "BOX_05",
+   "tag_id": 4,
+   "slot": "tier2_pos1"
+  },
+  {
+   "name": "cetirizine",
+   "classes": [
+    "antihistamine"
+   ],
+   "treats": [
+    "allergic_rhinitis"
+   ],
+   "box_id": "BOX_06",
+   "tag_id": 5,
+   "slot": "tier2_pos2"
+  },
+  {
+   "name": "diphenhydramine",
+   "classes": [
+    "antihistamine"
+   ],
+   "treats": [
+    "allergic_rhinitis"
+   ],
+   "box_id": "BOX_07",
+   "tag_id": 6,
+   "slot": "tier2_pos3"
+  },
+  {
+   "name": "omeprazole",
+   "classes": [],
+   "treats": [
+    "heartburn"
+   ],
+   "box_id": "BOX_08",
+   "tag_id": 7,
+   "slot": "tier2_pos4"
+  },
+  {
+   "name": "famotidine",
+   "classes": [],
+   "treats": [
+    "heartburn"
+   ],
+   "box_id": "BOX_09",
+   "tag_id": 8,
+   "slot": "tier3_pos1"
+  },
+  {
+   "name": "dextromethorphan",
+   "classes": [],
+   "treats": [
+    "cough"
+   ],
+   "box_id": "BOX_10",
+   "tag_id": 9,
+   "slot": "tier3_pos2"
+  },
+  {
+   "name": "guaifenesin",
+   "classes": [],
+   "treats": [
+    "chest_congestion"
+   ],
+   "box_id": "BOX_11",
+   "tag_id": 10,
+   "slot": "tier3_pos3"
+  },
+  {
+   "name": "loperamide",
+   "classes": [],
+   "treats": [
+    "diarrhea"
+   ],
+   "box_id": "BOX_12",
+   "tag_id": 11,
+   "slot": "tier3_pos4"
+  },
+  {
+   "name": "warfarin",
+   "classes": [],
+   "treats": [],
+   "box_id": null,
+   "tag_id": null,
+   "slot": null
+  },
+  {
+   "name": "clopidogrel",
+   "classes": [],
+   "treats": [],
+   "box_id": null,
+   "tag_id": null,
+   "slot": null
+  },
+  {
+   "name": "sertraline",
+   "classes": [],
+   "treats": [],
+   "box_id": null,
+   "tag_id": null,
+   "slot": null
+  },
+  {
+   "name": "phenelzine",
+   "classes": [],
+   "treats": [],
+   "box_id": null,
+   "tag_id": null,
+   "slot": null
+  }
+ ],
+ "interactions": [
+  {
+   "a": "warfarin",
+   "b": "ibuprofen",
+   "reason": "increased bleeding risk",
+   "source": "",
+   "verified": false
+  },
+  {
+   "a": "clopidogrel",
+   "b": "ibuprofen",
+   "reason": "increased bleeding risk",
+   "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/020839s072lbl.pdf s7.3",
+   "verified": true
+  },
+  {
+   "a": "sertraline",
+   "b": "ibuprofen",
+   "reason": "increased bleeding risk",
+   "source": "",
+   "verified": false
+  },
+  {
+   "a": "warfarin",
+   "b": "aspirin",
+   "reason": "increased bleeding risk",
+   "source": "",
+   "verified": false
+  },
+  {
+   "a": "clopidogrel",
+   "b": "aspirin",
+   "reason": "increased bleeding risk",
+   "source": "",
+   "verified": false
+  },
+  {
+   "a": "sertraline",
+   "b": "aspirin",
+   "reason": "increased bleeding risk",
+   "source": "",
+   "verified": false
+  },
+  {
+   "a": "warfarin",
+   "b": "naproxen",
+   "reason": "increased bleeding risk",
+   "source": "",
+   "verified": false
+  },
+  {
+   "a": "clopidogrel",
+   "b": "naproxen",
+   "reason": "increased bleeding risk",
+   "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/020839s072lbl.pdf s7.3",
+   "verified": true
+  },
+  {
+   "a": "sertraline",
+   "b": "naproxen",
+   "reason": "increased bleeding risk",
+   "source": "",
+   "verified": false
+  },
+  {
+   "a": "warfarin",
+   "b": "paracetamol",
+   "reason": "regular use can raise INR",
+   "source": "",
+   "verified": false
+  },
+  {
+   "a": "warfarin",
+   "b": "omeprazole",
+   "reason": "may raise INR",
+   "source": "",
+   "verified": false
+  },
+  {
+   "a": "clopidogrel",
+   "b": "omeprazole",
+   "reason": "reduced antiplatelet effect",
+   "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/020839s072lbl.pdf s7.1",
+   "verified": true
+  },
+  {
+   "a": "phenelzine",
+   "b": "dextromethorphan",
+   "reason": "serotonin syndrome risk",
+   "source": "https://www.drugs.com/pro/delsym12-hour-cough-relief.html",
+   "verified": true
+  },
+  {
+   "a": "sertraline",
+   "b": "dextromethorphan",
+   "reason": "serotonin syndrome risk",
+   "source": "",
+   "verified": false
+  },
+  {
+   "a": "phenelzine",
+   "b": "diphenhydramine",
+   "reason": "MAO inhibitor intensifies anticholinergic effects",
+   "source": "",
+   "verified": false
+  }
+ ],
+ "duplicate_classes": [
+  "nsaid",
+  "antihistamine"
+ ],
+ "known_allergies": [
+  "nsaid",
+  "penicillin"
+ ]
+}
