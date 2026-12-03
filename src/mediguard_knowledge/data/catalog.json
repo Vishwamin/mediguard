@@ -173,8 +173,8 @@
    "a": "warfarin",
    "b": "ibuprofen",
    "reason": "increased bleeding risk",
-   "source": "",
-   "verified": false
+   "source": "https://hemonc.org/docs/packageinsert/warfarin.pdf s7.2 Table 3",
+   "verified": true
   },
   {
    "a": "clopidogrel",
@@ -187,15 +187,15 @@
    "a": "sertraline",
    "b": "ibuprofen",
    "reason": "increased bleeding risk",
-   "source": "",
-   "verified": false
+   "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/019839s108%2C20990s062lbl.pdf s5.3",
+   "verified": true
   },
   {
    "a": "warfarin",
    "b": "aspirin",
    "reason": "increased bleeding risk",
-   "source": "",
-   "verified": false
+   "source": "https://hemonc.org/docs/packageinsert/warfarin.pdf s7.2 Table 3",
+   "verified": true
   },
   {
    "a": "clopidogrel",
@@ -208,15 +208,15 @@
    "a": "sertraline",
    "b": "aspirin",
    "reason": "increased bleeding risk",
-   "source": "",
-   "verified": false
+   "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/019839s108%2C20990s062lbl.pdf s5.3",
+   "verified": true
   },
   {
    "a": "warfarin",
    "b": "naproxen",
    "reason": "increased bleeding risk",
-   "source": "",
-   "verified": false
+   "source": "https://hemonc.org/docs/packageinsert/warfarin.pdf s7.2 Table 3",
+   "verified": true
   },
   {
    "a": "clopidogrel",
@@ -229,8 +229,8 @@
    "a": "sertraline",
    "b": "naproxen",
    "reason": "increased bleeding risk",
-   "source": "",
-   "verified": false
+   "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/019839s108%2C20990s062lbl.pdf s5.3",
+   "verified": true
   },
   {
    "a": "warfarin",
@@ -242,9 +242,9 @@
   {
    "a": "warfarin",
    "b": "omeprazole",
-   "reason": "may raise INR",
-   "source": "",
-   "verified": false
+   "reason": "omeprazole is a CYP1A2 inducer and can change INR; label says monitor INR closely",
+   "source": "https://hemonc.org/docs/packageinsert/warfarin.pdf s7.1 Table 2",
+   "verified": true
   },
   {
    "a": "clopidogrel",
@@ -263,9 +263,9 @@
   {
    "a": "sertraline",
    "b": "dextromethorphan",
-   "reason": "serotonin syndrome risk",
-   "source": "",
-   "verified": false
+   "reason": "dextromethorphan is a CYP2D6 substrate; sertraline may increase its exposure",
+   "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/019839s108%2C20990s062lbl.pdf s7.1 Table 5",
+   "verified": true
   },
   {
    "a": "phenelzine",
