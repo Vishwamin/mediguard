@@ -1,86 +1,110 @@
-# DelayNav: lidar navigation among moving obstacles (2D simulation)
+# MediGuard: a fail-closed safety gate for a simulated pharmacy robot
 
-A small 2D Python simulation. A robot with a simulated 360° lidar (90 beams, 4 m range) must cross a 10 x 6 m area
-containing 8 moving circular obstacles. I use it to study how controller settings, sensor delay, sensor noise and
-obstacle-motion prediction affect collisions.
+**Status: work in progress. Stage 1 (safety checker) and stage 2 (simulated arm, planning, pick-and-place) work; stages 3 and 4 are not built yet. Simulation only. Not for medical use.**
 
-**This is not a physics simulation. It has not been run in Webots or on a real robot.**
+## What this project is
+A pharmacy robot should only hand out a medicine if a checker has approved it. MediGuard is that checker. It is a ROS 2 service that decides, from fixed rules and a graph database, whether a request is **approved** (and which shelf box to pick) or **blocked** (with a reason).
 
-## Controllers
-- `stop_and_turn`: turns away when something is close ahead, otherwise steers to the goal.
-- `dynamic_window`: a simplified dynamic window approach. It scores candidate (speed, turn) arcs on
-  progress to the goal, clearance from lidar points, and speed. Clearance weight is a parameter (default 0.8).
-- `lidar_predict.py`: the same scoring, but each lidar group is moved forward using a velocity estimated from lidar.
+Stages: (1) the checker, **done**; (2) a simulated UR5e arm picking from a shelf in Webots with collision-aware planning, **done for the pick-and-place cycle**; (3) camera-based box identification with AprilTags and a scan-before-place check, **not started**; (4) experiments with injected faults and the final metrics, **not started**.
 
-## Lidar prediction pipeline
-1. `clusters.py`: group neighbouring lidar points into objects (gap limit 0.35 m, untuned).
-2. `match.py`: match groups between scans after correcting for the robot's own motion (0.3 m limit, untuned).
-3. `velocity.py`: velocity = movement / time, averaged over the last 5 estimates per group.
-4. `lidar_predict.py`: future point = point now + estimated velocity x time, checked against the robot's path at the same moment.
+The robot part is not yet connected to the checker: today the arm is told which box to pick by hand.
 
-## Results (200 scenarios per row, paired seeds, exact McNemar test on collisions)
-**1. Original delay and noise tests** (seeds 0-199, success %, stop_and_turn / dynamic_window)
+## Why not an AI chatbot for the decision?
+A language model can state wrong medical facts confidently. Here the decision comes from explicit rules and stored data that can be inspected and tested. This gives repeatable answers, but they are only as correct as the data.
 
-| Setting | stop_and_turn | dynamic_window |
-|---|---|---|
-| no delay | 42.5 | 50.0 |
-| 0.8 s delay | 24.5 | 29.0 |
-| 0.20 m noise | 46.0 | 37.0 |
+## How a request is decided
+Input: symptom, medicines the patient already takes, allergies, and whether that history was confirmed.
 
-**2. Clearance weight 0.8 vs 2.0** (seeds 1000-1199, no delay/noise): collisions 103 -> 84 (p = 0.0054).
-Both had 0 timeouts. Mean time on 85 shared successes: 12.34 s vs 12.42 s (not tested).
-Weight 2.0 still crashed in 42% of runs.
+The request is **blocked** if any of these holds:
+- the history is not confirmed
+- a medicine or allergy is not in the database
+- the database cannot be read (**fail-closed**: not being able to check never counts as safe)
+- no stocked drug treats the symptom
+- every candidate drug has an allergy, a duplicate-class, or an interaction conflict
+- a candidate and a current medicine have **no listed interaction and no record of having been reviewed** (strict mode)
 
-**3. Ideal test** (true obstacle positions and velocities given to the controller; not realistic):
-collisions 76 -> 1 of 200 when obstacle velocity is used. This only shows that motion information matters.
+Otherwise it returns the first safe candidate: `approved`, box ID and AprilTag ID.
 
-**4. Lidar-only prediction, final test** (unused seeds 2000-2199, no delay/noise, method fixed in advance on seeds 1000-1199):
+## Current results
+| Check | Result |
+|---|---|
+| Logic tests (pytest, no ROS needed) | 42 passed |
+| Warfarin patient with joint pain | Blocked: bleeding-risk reasons |
+| Fever, no other medicines | Approved: paracetamol, BOX_01 |
+| Neo4j stopped | Blocked: `knowledge base unavailable` |
+| Neo4j restarted | Approved again, without restarting the service |
+| Heartburn while taking loratadine | Blocked: pair never reviewed |
+| Planning check, all 12 shelf slots (`suction_pick.py reach`) | 12/12: collision-free approach, straight push to the box face, and a reachable pose over the chute |
+| One full pick-and-place of BOX_02 (`suction_pick.py pick 2`) | Box ended inside the chute; 23.8 s. **A single run, not a success rate.** |
 
-| | No prediction | Lidar prediction |
-|---|---|---|
-| Success | 104 | 179 |
-| Collision | 96 | 21 |
-| Timeout | 0 | 0 |
-
-Crashes only without prediction: 79; only with: 4; p = 4.0e-19.
-
-**5. Prediction under delay and noise** (seeds 3000-3199, cutoff 0.0125 for four settings):
-
-| Setting | Collisions without | with prediction | p |
-|---|---|---|---|
-| delay 0.4 s | 94 | 54 | 9.0e-08 |
-| delay 0.8 s | 116 | 117 | 1.0 |
-| noise 0.10 m | 103 | 82 | 0.0065 |
-| noise 0.20 m | 124 | 121 | 0.79 |
-
-Prediction helped at 0.4 s delay and 0.10 m noise. No benefit was shown at 0.8 s delay or 0.20 m noise.
+## Data status (important)
+- 16 drugs: 12 stocked in boxes, 4 that a patient may already be taking.
+- 15 listed interactions, **drafted from general knowledge**. **12 have a recorded source**; the other 3 are marked unverified. Having a source is not the same as a clinician having reviewed the entry.
+- **No pair is recorded as reviewed-clear yet**, so any patient on another medicine is currently refused. This is safe but not very useful. Reviewing pairs, with sources, is the next data task.
 
 ## Limitations
-- 2D point-obstacle simulation, no robot physics; not tested in Webots or on hardware.
-- The motion correction assumes the robot moves exactly as commanded.
-- Obstacles move in straight lines and bounce; they do not react to the robot. Walls are not sensed.
-- Constant-velocity prediction; the lidar controllers still plan from the (possibly delayed) scan.
-- Grouping and matching thresholds were not tuned. Only one weight pair (0.8, 2.0) was compared.
-- Experiment 5 used seeds that were then looked at; any fix developed from it needs fresh seeds.
-- Even the best lidar version crashed in 10.5% of the final-test runs.
-
-## Reproduce
-```
-pip install numpy scipy matplotlib pillow
-python run.py            # original experiments (about 10 min)
-python stats.py          # paired tests for experiment 1
-python compare.py        # weight 0.8 vs 2.0
-python replay.py 1000    # GIF of one run
-python predict.py        # ideal test
-python clusters.py       # grouping picture
-python match.py          # matching accuracy
-python velocity.py       # velocity error
-python lidar_predict.py  # development comparison
-python final_test.py     # final test on unused seeds
-python stress_test.py    # delay and noise
-```
+- The tests check that the code follows its rules, **not that the rules are medically right or complete**.
+- A drug pair missing from the data is treated as "unknown", but a listed rule may still be wrong. Not reviewed by a pharmacist or clinician.
+- No dosage, age, kidney function or other patient factors.
+- **The suction gripper is simulated.** A Webots supervisor attaches a box to the suction cup when the cup is within 2 cm and about 11 degrees of the box's front face, and releases it on command. There is no suction physics, so the results say nothing about real vacuum grasping. (A 3-finger Robotiq gripper was tried first and dropped: it could not hold the small boxes reliably in simulation.)
+- Only one pick-and-place has been run so far. Success rate and average cycle time over many trials are not measured yet.
+- No camera, AprilTag detection, scan-before-place check or fault injection yet; box positions come from the world file.
+- The drug list is 16 drugs, far smaller than a real pharmacy.
 
 ## AI assistance
-The simulator, controllers, experiment scripts and analysis scripts were written with Claude (Anthropic),
-which also guided the experimental design. I reproduced the results on my own machine (Windows, Python 3.11),
-made the clearance-weight change in `nav.py`, and ran the experiments.
+The code was written with an AI assistant (Claude). I ran, tested and debugged it on my own machine; the planning and pick results above come from my own runs.
+
+## Run it
+Tested on WSL2 Ubuntu 22.04 with ROS 2 Humble, Docker, Webots R2025a and the `webots_ros2` and MoveIt 2 apt packages.
+
+Test the logic only (no ROS or database needed):
+
+    cd src/mediguard_knowledge && python3 -m pytest -q
+
+Full service, from the workspace root:
+
+    export NEO4J_PASSWORD='choose-8-or-more-chars'
+    docker compose up -d                 # wait about 30 s
+    python3 -m pip install 'neo4j>=5,<6'
+    source /opt/ros/humble/setup.bash
+    colcon build && source install/setup.bash
+    ros2 run mediguard_knowledge seed_graph src/mediguard_knowledge/data/catalog.json
+    ros2 run mediguard_knowledge verify_service
+
+In a second terminal (source both setup files):
+
+    ros2 service call /verify_prescription mediguard_interfaces/srv/VerifyPrescription \
+      "{symptom: joint_pain, active_medications: [warfarin], allergies: [], history_confirmed: true}"
+
+Expected: `approved=False` with bleeding-risk reasons.
+
+### Stage 2: simulated arm and pick-and-place
+`tools/env.sh` sets up the environment (it also includes a small patch so Webots runs under WSL2). Terminal 1:
+
+    source ~/mediguard_ws/tools/env.sh
+    colcon build --packages-select mediguard_simulation && source install/setup.bash
+    ros2 launch mediguard_simulation mediguard_moveit_launch.py
+
+Terminal 2, once the arm appears in Webots:
+
+    source ~/mediguard_ws/tools/env.sh
+    python3 tools/setup_scene.py             # shelf, boxes and chute into MoveIt's planning scene
+    python3 tools/suction_pick.py reach      # planning-only check of all 12 slots, no motion
+    python3 tools/suction_pick.py pick 2     # full cycle for BOX_02
+
+Before relaunching, run `bash tools/stop_all.sh`: an old Webots left running blocks the port and nothing connects.
+
+How the pick works: MoveIt plans a collision-checked path to a point 10 cm in front of the box, a straight Cartesian push brings the cup to the box face, the supervisor attaches the box, the arm lifts and retreats in a straight line, carries the box over the chute and releases it. IK solutions are seeded and unwrapped so the same posture family is reused, which made the straight pushes reproducible (an earlier version failed on about a third of the slots because of random joint-angle choices).
+
+## Layout
+- `src/mediguard_interfaces`: the service definition
+- `src/mediguard_knowledge/mediguard_knowledge/safety.py`: the decision rules (no ROS imports)
+- `.../graph.py`: Neo4j seeding and loading
+- `.../service_node.py`: the ROS 2 service
+- `src/mediguard_knowledge/data/catalog.json`: drugs, interactions and sources
+- `src/mediguard_knowledge/test`: tests
+- `src/mediguard_simulation`: Webots world generator and world, UR5e with suction cup, launch files, `suction_supervisor` node
+- `tools/suction_pick.py`: reachability check and pick-and-place; `tools/setup_scene.py`: MoveIt collision scene
+- `tools/reach_*.py`, `tools/pick_one.py`, `reach_*_results.csv`: earlier experiments with the 3-finger gripper, kept for the record
+
+The UR5e description, controller and MoveIt configuration are adapted from the `webots_ros2_universal_robot` package (Apache 2.0, Cyberbotics).
