@@ -1,0 +1,345 @@
+#VRML_SIM R2025a utf8
+
+WorldInfo {
+  info [ "MediGuard: simulated pharmacy dispensing cell (UR5e is spawned by the launch file)" ]
+  title "MediGuard"
+  basicTimeStep 10
+  contactProperties [
+    ContactProperties { material1 "default" material2 "default" coulombFriction [ 1.2 ] bounce 0 }
+  ]
+}
+
+Viewpoint {
+  orientation -0.11865 0.41004 0.90432 0.61934
+  position -1.5 -1.2 1.5
+}
+
+Background { skyColor [ 0.78 0.84 0.9 ] }
+
+DirectionalLight { direction -0.4 0.3 -1 intensity 1.4 castShadows FALSE }
+
+Solid {
+  translation 0.4000 0.0000 -0.0100
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.75 0.78 roughness 0.8 metalness 0 }
+      geometry Box { size 4 4 0.02 }
+    }
+  ]
+  boundingObject Box { size 4 4 0.02 }
+  name "floor"
+}
+
+Solid {
+  translation 0.3500 0.0000 0.3100
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.55 0.4 0.28 roughness 0.8 metalness 0 }
+      geometry Box { size 1.1 1.7 0.62 }
+    }
+  ]
+  boundingObject Box { size 1.1 1.7 0.62 }
+  name "table"
+}
+
+Solid {
+  translation 0.5200 -0.5500 0.9350
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.3 0.3 0.32 roughness 0.8 metalness 0 }
+      geometry Box { size 0.03 0.03 0.63 }
+    }
+  ]
+  boundingObject Box { size 0.03 0.03 0.63 }
+  name "post_0.52_-0.55"
+}
+
+Solid {
+  translation 0.5200 0.5500 0.9350
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.3 0.3 0.32 roughness 0.8 metalness 0 }
+      geometry Box { size 0.03 0.03 0.63 }
+    }
+  ]
+  boundingObject Box { size 0.03 0.03 0.63 }
+  name "post_0.52_0.55"
+}
+
+Solid {
+  translation 0.7800 -0.5500 0.9350
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.3 0.3 0.32 roughness 0.8 metalness 0 }
+      geometry Box { size 0.03 0.03 0.63 }
+    }
+  ]
+  boundingObject Box { size 0.03 0.03 0.63 }
+  name "post_0.78_-0.55"
+}
+
+Solid {
+  translation 0.7800 0.5500 0.9350
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.3 0.3 0.32 roughness 0.8 metalness 0 }
+      geometry Box { size 0.03 0.03 0.63 }
+    }
+  ]
+  boundingObject Box { size 0.03 0.03 0.63 }
+  name "post_0.78_0.55"
+}
+
+Solid {
+  translation 0.6500 0.0000 0.6900
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.6 0.6 0.62 roughness 0.8 metalness 0 }
+      geometry Box { size 0.25 1.1 0.02 }
+    }
+  ]
+  boundingObject Box { size 0.25 1.1 0.02 }
+  name "shelf_board_1"
+}
+
+Solid {
+  translation 0.6500 0.0000 0.9400
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.6 0.6 0.62 roughness 0.8 metalness 0 }
+      geometry Box { size 0.25 1.1 0.02 }
+    }
+  ]
+  boundingObject Box { size 0.25 1.1 0.02 }
+  name "shelf_board_2"
+}
+
+Solid {
+  translation 0.6500 0.0000 1.1900
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.6 0.6 0.62 roughness 0.8 metalness 0 }
+      geometry Box { size 0.25 1.1 0.02 }
+    }
+  ]
+  boundingObject Box { size 0.25 1.1 0.02 }
+  name "shelf_board_3"
+}
+
+DEF BOX_01 Solid {
+  translation 0.6500 -0.3600 0.7460
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.85 0.25 0.25 roughness 0.8 metalness 0 }
+      geometry Box { size 0.06 0.08 0.09 }
+    }
+  ]
+  boundingObject Box { size 0.06 0.08 0.09 }
+  physics Physics { density -1 mass 0.1 }
+  name "BOX_01"
+}
+
+DEF BOX_02 Solid {
+  translation 0.6500 -0.1200 0.7460
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.85 0.25 0.25 roughness 0.8 metalness 0 }
+      geometry Box { size 0.06 0.08 0.09 }
+    }
+  ]
+  boundingObject Box { size 0.06 0.08 0.09 }
+  physics Physics { density -1 mass 0.1 }
+  name "BOX_02"
+}
+
+DEF BOX_03 Solid {
+  translation 0.6500 0.1200 0.7460
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.85 0.25 0.25 roughness 0.8 metalness 0 }
+      geometry Box { size 0.06 0.08 0.09 }
+    }
+  ]
+  boundingObject Box { size 0.06 0.08 0.09 }
+  physics Physics { density -1 mass 0.1 }
+  name "BOX_03"
+}
+
+DEF BOX_04 Solid {
+  translation 0.6500 0.3600 0.7460
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.85 0.25 0.25 roughness 0.8 metalness 0 }
+      geometry Box { size 0.06 0.08 0.09 }
+    }
+  ]
+  boundingObject Box { size 0.06 0.08 0.09 }
+  physics Physics { density -1 mass 0.1 }
+  name "BOX_04"
+}
+
+DEF BOX_05 Solid {
+  translation 0.6500 -0.3600 0.9960
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.25 0.55 0.85 roughness 0.8 metalness 0 }
+      geometry Box { size 0.06 0.08 0.09 }
+    }
+  ]
+  boundingObject Box { size 0.06 0.08 0.09 }
+  physics Physics { density -1 mass 0.1 }
+  name "BOX_05"
+}
+
+DEF BOX_06 Solid {
+  translation 0.6500 -0.1200 0.9960
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.25 0.55 0.85 roughness 0.8 metalness 0 }
+      geometry Box { size 0.06 0.08 0.09 }
+    }
+  ]
+  boundingObject Box { size 0.06 0.08 0.09 }
+  physics Physics { density -1 mass 0.1 }
+  name "BOX_06"
+}
+
+DEF BOX_07 Solid {
+  translation 0.6500 0.1200 0.9960
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.25 0.55 0.85 roughness 0.8 metalness 0 }
+      geometry Box { size 0.06 0.08 0.09 }
+    }
+  ]
+  boundingObject Box { size 0.06 0.08 0.09 }
+  physics Physics { density -1 mass 0.1 }
+  name "BOX_07"
+}
+
+DEF BOX_08 Solid {
+  translation 0.6500 0.3600 0.9960
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.25 0.55 0.85 roughness 0.8 metalness 0 }
+      geometry Box { size 0.06 0.08 0.09 }
+    }
+  ]
+  boundingObject Box { size 0.06 0.08 0.09 }
+  physics Physics { density -1 mass 0.1 }
+  name "BOX_08"
+}
+
+DEF BOX_09 Solid {
+  translation 0.6500 -0.3600 1.2460
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.9 0.75 0.2 roughness 0.8 metalness 0 }
+      geometry Box { size 0.06 0.08 0.09 }
+    }
+  ]
+  boundingObject Box { size 0.06 0.08 0.09 }
+  physics Physics { density -1 mass 0.1 }
+  name "BOX_09"
+}
+
+DEF BOX_10 Solid {
+  translation 0.6500 -0.1200 1.2460
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.9 0.75 0.2 roughness 0.8 metalness 0 }
+      geometry Box { size 0.06 0.08 0.09 }
+    }
+  ]
+  boundingObject Box { size 0.06 0.08 0.09 }
+  physics Physics { density -1 mass 0.1 }
+  name "BOX_10"
+}
+
+DEF BOX_11 Solid {
+  translation 0.6500 0.1200 1.2460
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.9 0.75 0.2 roughness 0.8 metalness 0 }
+      geometry Box { size 0.06 0.08 0.09 }
+    }
+  ]
+  boundingObject Box { size 0.06 0.08 0.09 }
+  physics Physics { density -1 mass 0.1 }
+  name "BOX_11"
+}
+
+DEF BOX_12 Solid {
+  translation 0.6500 0.3600 1.2460
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.9 0.75 0.2 roughness 0.8 metalness 0 }
+      geometry Box { size 0.06 0.08 0.09 }
+    }
+  ]
+  boundingObject Box { size 0.06 0.08 0.09 }
+  physics Physics { density -1 mass 0.1 }
+  name "BOX_12"
+}
+
+Robot { name "SuctionSupervisor" controller "<extern>" supervisor TRUE }
+
+Solid {
+  translation 0.2500 -0.6200 0.6300
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.2 0.7 0.3 roughness 0.8 metalness 0 }
+      geometry Box { size 0.24 0.24 0.02 }
+    }
+  ]
+  boundingObject Box { size 0.24 0.24 0.02 }
+  name "chute_floor"
+}
+
+Solid {
+  translation 0.3700 -0.6200 0.6900
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.2 0.7 0.3 roughness 0.8 metalness 0 }
+      geometry Box { size 0.02 0.24 0.12 }
+    }
+  ]
+  boundingObject Box { size 0.02 0.24 0.12 }
+  name "chute_w1"
+}
+
+Solid {
+  translation 0.1300 -0.6200 0.6900
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.2 0.7 0.3 roughness 0.8 metalness 0 }
+      geometry Box { size 0.02 0.24 0.12 }
+    }
+  ]
+  boundingObject Box { size 0.02 0.24 0.12 }
+  name "chute_w2"
+}
+
+Solid {
+  translation 0.2500 -0.5000 0.6900
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.2 0.7 0.3 roughness 0.8 metalness 0 }
+      geometry Box { size 0.24 0.02 0.12 }
+    }
+  ]
+  boundingObject Box { size 0.24 0.02 0.12 }
+  name "chute_w3"
+}
+
+Solid {
+  translation 0.2500 -0.7400 0.6900
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.2 0.7 0.3 roughness 0.8 metalness 0 }
+      geometry Box { size 0.24 0.02 0.12 }
+    }
+  ]
+  boundingObject Box { size 0.24 0.02 0.12 }
+  name "chute_w4"
+}
